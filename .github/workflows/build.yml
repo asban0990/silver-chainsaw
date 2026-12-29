@@ -1,0 +1,25 @@
+
+name: Build Medieval Kingdoms
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: List project files
+        run: |
+          echo "Repository files:"
+          ls -lah
+          echo "ZIP files:"
+          find . -type f -iname "*.zip"
+          echo "Gradle files:"
+          find . -type f \( -name "gradlew" -o -name "build.gradle" -o -name "build.gradle.kts" \)
