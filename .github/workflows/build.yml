@@ -1,12 +1,8 @@
 
-name: Build Medieval Kingdoms
+name: Inspect Medieval Kingdoms
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-      - master
 
 jobs:
   inspect:
@@ -15,11 +11,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: List project files
+      - name: Find and inspect ZIP
         run: |
-          echo "Repository files:"
-          ls -lah
-          echo "ZIP files:"
           find . -type f -iname "*.zip"
-          echo "Gradle files:"
-          find . -type f \( -name "gradlew" -o -name "build.gradle" -o -name "build.gradle.kts" \)
+          ZIP=$(find . -type f -iname "*.zip" | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "ZIP NOT FOUND"
+            exit 1
+          fi
+          echo "Found: $ZIP"
+          unzip -l "$ZIP"
