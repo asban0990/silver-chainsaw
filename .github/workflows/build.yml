@@ -27,7 +27,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q medievalkingdoms-neoforge-1.21.1.zip -d mk_work
+          unzip -q "انا هنا انا هان.zip" -d mk_work
           ls -lah mk_work
 
       - name: Build Mod
